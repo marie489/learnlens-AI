@@ -236,11 +236,28 @@ page = st.sidebar.radio(
 
 if page == "Dashboard":
 
-    st.title("Welcome to LearnLens AI 👋")
-    st.write(
-        "Your personal AI learning assistant. "
-        "Understand your performance and improve your learning."
-    )
+    st.markdown("""
+    <div style="
+        background: linear-gradient(120deg, #194D3A, #397D5B);
+        padding: 35px;
+        border-radius: 18px;
+        color: white;
+        margin-bottom: 25px;
+    ">
+        <h1 style="color: white !important; margin-bottom: 10px;">
+            Welcome to LearnLens AI 👋
+        </h1>
+        <p style="color: white !important; font-size: 18px;">
+            Learn smarter. Understand better. Improve every day.
+        </p>
+        <p style="color: #E4F2E8 !important;">
+            Your personalized AI-powered learning assistant.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.subheader("Your Learning Dashboard")
+    st.write("Explore your AI learning tools below.")
 
     col1, col2, col3 = st.columns(3)
 
