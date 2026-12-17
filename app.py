@@ -18,6 +18,81 @@ st.set_page_config(
     page_icon="📚",
     layout="wide"
 )
+# ---------------- PROFESSIONAL DESIGN ----------------
+
+st.markdown("""
+<style>
+
+/* Main background */
+.stApp {
+    background-color: #F5F8F5;
+}
+
+/* Page spacing */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1200px;
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: #194D3A !important;
+    font-weight: 700;
+}
+
+/* Normal text */
+p, label {
+    color: #344B40;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background-color: #194D3A;
+}
+
+section[data-testid="stSidebar"] * {
+    color: white !important;
+}
+
+/* Buttons */
+.stButton > button {
+    background-color: #246B4B;
+    color: white;
+    border-radius: 10px;
+    border: none;
+    padding: 10px 22px;
+    font-weight: 600;
+}
+
+.stButton > button:hover {
+    background-color: #174A35;
+    color: white;
+}
+
+/* Metric cards */
+div[data-testid="stMetric"] {
+    background-color: white;
+    border: 1px solid #DCE9DF;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+/* Input fields */
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea {
+    border-radius: 8px;
+}
+
+/* Dividers */
+hr {
+    border-color: #DCE9DF;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
 
 # ---------------- INITIAL SETUP ----------------
 
