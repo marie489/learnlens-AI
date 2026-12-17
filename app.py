@@ -234,37 +234,39 @@ page = st.sidebar.radio(
 
 # ---------------- DASHBOARD ----------------
 
-st.markdown("""
-<div style="
-    background: linear-gradient(120deg, #123D2B, #246B4B);
-    padding: 40px;
-    border-radius: 18px;
-    margin-bottom: 25px;
-">
-    <h1 style="
-        color: #FFFFFF !important;
-        font-size: 34px;
-        margin-bottom: 12px;
-    ">
-        Welcome to LearnLens AI 👋
-    </h1>
+if page == "Dashboard":
 
-    <p style="
-        color: #FFFFFF !important;
-        font-size: 19px;
-        font-weight: 500;
+    st.markdown("""
+    <div style="
+        background: linear-gradient(120deg, #123D2B, #246B4B);
+        padding: 40px;
+        border-radius: 18px;
+        margin-bottom: 25px;
     ">
-        Learn smarter. Understand better. Improve every day.
-    </p>
+        <h1 style="
+            color: #FFFFFF !important;
+            font-size: 34px;
+            margin-bottom: 12px;
+        ">
+            Welcome to LearnLens AI 👋
+        </h1>
 
-    <p style="
-        color: #E8F5EC !important;
-        font-size: 16px;
-    ">
-        Your personalized AI-powered learning assistant.
-    </p>
-</div>
-""", unsafe_allow_html=True)
+        <p style="
+            color: #FFFFFF !important;
+            font-size: 19px;
+            font-weight: 500;
+        ">
+            Learn smarter. Understand better. Improve every day.
+        </p>
+
+        <p style="
+            color: #E8F5EC !important;
+            font-size: 16px;
+        ">
+            Your personalized AI-powered learning assistant.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.subheader("Your Learning Dashboard")
     st.write("Explore your AI learning tools below.")
@@ -293,7 +295,6 @@ st.markdown("""
 
     st.write("📝 **MCQ Generator**")
     st.write("Generate practice questions from extracted text.")
-
 
 # ---------------- PERFORMANCE ANALYSIS ----------------
 
