@@ -243,26 +243,13 @@ if page == "Dashboard":
         border-radius: 18px;
         margin-bottom: 25px;
     ">
-        <h1 style="
-            color: #FFFFFF !important;
-            font-size: 34px;
-            margin-bottom: 12px;
-        ">
+        <h1 style="color: white !important; font-size: 34px;">
             Welcome to LearnLens AI 👋
         </h1>
-
-        <p style="
-            color: #FFFFFF !important;
-            font-size: 19px;
-            font-weight: 500;
-        ">
+        <p style="color: white !important; font-size: 19px;">
             Learn smarter. Understand better. Improve every day.
         </p>
-
-        <p style="
-            color: #E8F5EC !important;
-            font-size: 16px;
-        ">
+        <p style="color: #E8F5EC !important; font-size: 16px;">
             Your personalized AI-powered learning assistant.
         </p>
     </div>
@@ -281,20 +268,24 @@ if page == "Dashboard":
 
     st.subheader("Explore LearnLens AI")
 
-    st.write("📊 **Performance Analysis**")
-    st.write("Analyze quiz scores and identify learning difficulties.")
+    col1, col2 = st.columns(2)
 
-    st.write("💬 **Sentiment Analysis**")
-    st.write("Understand student feedback and learning experience.")
+    with col1:
+        st.markdown("### 📊 Performance Analysis")
+        st.write("Analyze quiz scores and identify learning difficulties.")
 
-    st.write("🎯 **Personalized Recommendations**")
-    st.write("Receive suggestions based on learning performance.")
+        st.markdown("### 💬 Sentiment Analysis")
+        st.write("Understand student feedback and learning experience.")
 
-    st.write("🖼️ **Image Processing (OCR)**")
-    st.write("Extract text from uploaded study material.")
+        st.markdown("### 🎯 Personalized Recommendations")
+        st.write("Receive suggestions based on learning performance.")
 
-    st.write("📝 **MCQ Generator**")
-    st.write("Generate practice questions from extracted text.")
+    with col2:
+        st.markdown("### 🖼️ Image Processing")
+        st.write("Extract text from uploaded study material.")
+
+        st.markdown("### 📝 MCQ Generator")
+        st.write("Generate practice questions from your study material.")
 
 # ---------------- PERFORMANCE ANALYSIS ----------------
 
