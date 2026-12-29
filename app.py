@@ -98,6 +98,23 @@ div[data-testid="stMetric"] {
 hr {
     border-color: #BEB5A9;
 }
+/* Performance report styling */
+.report-card {
+    background-color: #F8F4ED;
+    border: 1px solid #BEB5A9;
+    border-radius: 16px;
+    padding: 22px;
+    margin: 12px 0;
+}
+
+.report-card h3 {
+    color: #6E473B !important;
+}
+
+.report-card p {
+    color: #493126 !important;
+    line-height: 1.6;
+}
 
 </style>
 """, unsafe_allow_html=True)
@@ -314,41 +331,59 @@ if page == "Dashboard":
 
 elif page == "Performance Analysis":
 
-    st.title("📊 Student Performance Analysis")
+    st.title("📊 Performance Analysis")
+    st.write("Understand your progress and discover how to improve.")
 
-    topic = st.selectbox(
-        "Select your topic",
-        [
-            "Artificial Intelligence",
-            "Python Programming",
-            "Machine Learning",
-            "Computer Vision"
-        ]
-    )
+    st.divider()
 
-    score = st.number_input(
-        "Quiz Score",
-        min_value=0,
-        max_value=100,
-        value=50
-    )
+    with st.container(border=True):
 
-    attempts = st.number_input(
-        "Number of Attempts",
-        min_value=1,
-        value=1
-    )
+        st.subheader("📝 Student Learning Information")
 
-    practice = st.radio(
-        "Have you completed practice?",
-        ["Yes", "No"]
-    )
+        topic = st.selectbox(
+            "Select your learning topic",
+            [
+                "Artificial Intelligence",
+                "Python Programming",
+                "Machine Learning",
+                "Computer Vision"
+            ]
+        )
 
-    feedback = st.text_area(
-        "Describe your learning experience"
-    )
+        col1, col2 = st.columns(2)
 
-    if st.button("Analyze My Performance"):
+        with col1:
+            score = st.number_input(
+                "Quiz Score (out of 100)",
+                min_value=0,
+                max_value=100,
+                value=50
+            )
+
+        with col2:
+            attempts = st.number_input(
+                "Number of Attempts",
+                min_value=1,
+                value=1
+            )
+
+        practice = st.radio(
+            "Have you completed your practice?",
+            ["Yes", "No"],
+            horizontal=True
+        )
+
+        feedback = st.text_area(
+            "How was your learning experience?",
+            placeholder="For example: I understood the topic but need more practice..."
+        )
+
+        analyze = st.button(
+            "✨ Analyze My Performance",
+            use_container_width=True
+        )
+
+    if analyze:
 
         practice_value = 1 if practice == "Yes" else 0
 
@@ -359,44 +394,71 @@ elif page == "Performance Analysis":
         })
 
         prediction = model.predict(student)[0]
-        sentiment = analyze_feedback(feedback) if feedback.strip() else "Not provided"
 
-        st.subheader("Your Performance Report")
-        st.write("**Selected Topic:**", topic)
-        st.write("**Quiz Score:**", f"{score}/100")
-        st.write("**Feedback Sentiment:**", sentiment)
+        sentiment = (
+            analyze_feedback(feedback)
+            if feedback.strip()
+            else "Not provided"
+        )
+
+        st.divider()
+
+        st.subheader("📈 Your Performance Report")
+
+        col1, col2, col3 = st.columns(3)
+
+        col1.metric("Quiz Score", f"{score}/100")
+        col2.metric("Attempts", attempts)
+        col3.metric("Feedback", sentiment)
 
         if prediction == 1:
             st.warning("You may need additional learning support.")
         else:
             st.success("Your performance looks good!")
 
-        st.subheader("Personalized Recommendations")
+        st.subheader("🎯 Personalized Recommendations")
 
         recommendations = []
 
         if score < 60:
-            recommendations.append("Revise the basic concepts.")
+            recommendations.append(
+                "Revise the basic concepts of your selected topic."
+            )
 
         if practice == "No":
-            recommendations.append("Complete more practice questions.")
+            recommendations.append(
+                "Complete more practice questions to strengthen your understanding."
+            )
 
         if sentiment == "Negative":
             recommendations.append(
-                "Try simple explanations and examples."
+                "Try simple explanations and examples to understand difficult concepts."
             )
+
         elif sentiment == "Positive":
             recommendations.append(
-                "Keep learning and explore advanced topics."
+                "Keep learning and explore more advanced topics."
             )
 
         if not recommendations:
             recommendations.append(
-                "Continue practicing to improve further."
+                "Continue practicing to maintain your progress."
             )
 
         for item in recommendations:
-            st.write("✅", item)
+
+            st.markdown(
+                f"""
+                <div class="report-card">
+                    <p>✓ {item}</p>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+
+        st.caption(
+            "LearnLens AI | Your personalized learning report"
+        )
 
 
 # ---------------- IMAGE PROCESSING AND MCQS ----------------
