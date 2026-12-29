@@ -19,79 +19,79 @@ st.set_page_config(
     layout="wide"
 )
 # ---------------- PROFESSIONAL DESIGN ----------------
+if page == "Dashboard":
 
-st.markdown("""
-<style>
+    st.markdown("""
+    <div class="welcome-banner">
+        <h1>Welcome to LearnLens AI 👋</h1>
+        <p style="font-size:20px;">
+            A smarter way to learn and grow.
+        </p>
+        <p style="font-size:16px;">
+            Your personalized AI-powered learning assistant.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
-/* Main background */
-.stApp {
-    background-color: #F5F8F5;
-}
+    st.subheader("Your Learning Overview")
 
-/* Page spacing */
-.block-container {
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-    max-width: 1200px;
-}
+    col1, col2, col3 = st.columns(3)
 
-/* Headings */
-h1, h2, h3 {
-    color: #194D3A !important;
-    font-weight: 700;
-}
+    col1.metric("📚 AI Features", "5")
+    col2.metric("🎯 Learning Support", "Personalized")
+    col3.metric("📝 Quiz Generator", "Available")
 
-/* Normal text */
-p, label {
-    color: #344B40;
-}
+    st.divider()
 
-/* Sidebar */
-section[data-testid="stSidebar"] {
-    background-color: #194D3A;
-}
+    st.subheader("Explore Your Learning Tools")
+    st.write("Choose a learning area to explore:")
 
-section[data-testid="stSidebar"] * {
-    color: white !important;
-}
+    col1, col2 = st.columns(2)
 
-/* Buttons */
-.stButton > button {
-    background-color: #246B4B;
-    color: white;
-    border-radius: 10px;
-    border: none;
-    padding: 10px 22px;
-    font-weight: 600;
-}
+    with col1:
 
-.stButton > button:hover {
-    background-color: #174A35;
-    color: white;
-}
+        st.markdown("""
+        <div class="feature-card">
+            <h3>📊 Performance Analysis</h3>
+            <p>Understand your quiz scores and identify
+            areas where you need improvement.</p>
+        </div>
+        """, unsafe_allow_html=True)
 
-/* Metric cards */
-div[data-testid="stMetric"] {
-    background-color: white;
-    border: 1px solid #DCE9DF;
-    padding: 20px;
-    border-radius: 14px;
-}
+        st.markdown("""
+        <div class="feature-card">
+            <h3>💬 Sentiment Analysis</h3>
+            <p>Analyze student feedback and understand
+            the learning experience.</p>
+        </div>
+        """, unsafe_allow_html=True)
 
-/* Input fields */
-.stTextInput input,
-.stNumberInput input,
-.stTextArea textarea {
-    border-radius: 8px;
-}
+        st.markdown("""
+        <div class="feature-card">
+            <h3>🎯 Personalized Recommendations</h3>
+            <p>Get useful study suggestions based
+            on your learning performance.</p>
+        </div>
+        """, unsafe_allow_html=True)
 
-/* Dividers */
-hr {
-    border-color: #DCE9DF;
-}
+    with col2:
 
-</style>
-""", unsafe_allow_html=True)
+        st.markdown("""
+        <div class="feature-card">
+            <h3>🖼️ Image Processing (OCR)</h3>
+            <p>Extract text from textbook and
+            question images.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.markdown("""
+        <div class="feature-card">
+            <h3>📝 MCQ Generator</h3>
+            <p>Create practice questions from
+            your uploaded study material.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
 
 
 # ---------------- INITIAL SETUP ----------------
